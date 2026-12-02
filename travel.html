@@ -547,14 +547,18 @@
           const camEl = document.getElementById(`thumb-cam-${photo.id}`);
           if (!exif) throw new Error("No exif");
 
-          if (dateEl) {
-            if (exif.DateTimeOriginal || exif.CreateDate) {
-              const d = exif.DateTimeOriginal || exif.CreateDate;
-              dateEl.textContent = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
-            } else {
-              dateEl.textContent = "Unknown Date";
-            }
-          }
+              if (dateEl) {
+                let rawDate = exif.DateTimeOriginal || exif.CreateDate;
+                if (rawDate) {
+                  if (typeof rawDate === 'string') {
+                    dateEl.textContent = rawDate.substring(0, 10).replace(/:/g, '-');
+                  } else if (rawDate instanceof Date) {
+                    dateEl.textContent = rawDate.getFullYear() + "-" + String(rawDate.getMonth() + 1).padStart(2, '0') + "-" + String(rawDate.getDate()).padStart(2, '0');
+                  }
+                } else {
+                  dateEl.textContent = "Unknown Date";
+                }
+              }
           
           if (camEl) {
             if (exif.Make || exif.Model) {
@@ -655,11 +659,15 @@
           return;
         }
 
-        // 1. 日期（不变）
+        // 1. 日期（兼容字符串和Date对象）
         let dateStr = "Unknown";
-        if (exif.DateTimeOriginal || exif.CreateDate) {
-          const d = exif.DateTimeOriginal || exif.CreateDate;
-          dateStr = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+        let rawDate = exif.DateTimeOriginal || exif.CreateDate;
+        if (rawDate) {
+          if (typeof rawDate === 'string') {
+            dateStr = rawDate.substring(0, 10).replace(/:/g, '-');
+          } else if (rawDate instanceof Date) {
+            dateStr = rawDate.getFullYear() + "-" + String(rawDate.getMonth() + 1).padStart(2, '0') + "-" + String(rawDate.getDate()).padStart(2, '0');
+          }
         }
 
         // 2. 相机（不变）
