@@ -545,24 +545,30 @@
         exifr.parse(photo.src, ['DateTimeOriginal', 'CreateDate', 'Make', 'Model']).then(exif => {
           const dateEl = document.getElementById(`thumb-date-${photo.id}`);
           const camEl = document.getElementById(`thumb-cam-${photo.id}`);
+          
           if (!exif) throw new Error("No exif");
 
+          // 1. 修复缩略图日期（兼容字符串格式）
           if (dateEl) {
-            if (exif.DateTimeOriginal || exif.CreateDate) {
-              const d = exif.DateTimeOriginal || exif.CreateDate;
-              dateEl.textContent = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+            let rawDate = exif.DateTimeOriginal || exif.CreateDate;
+            if (rawDate) {
+              if (typeof rawDate === 'string') {
+                dateEl.textContent = rawDate.substring(0, 10).replace(/:/g, '-');
+              } else if (rawDate instanceof Date) {
+                dateEl.textContent = rawDate.getFullYear() + "-" + String(rawDate.getMonth() + 1).padStart(2, '0') + "-" + String(rawDate.getDate()).padStart(2, '0');
+              }
             } else {
               dateEl.textContent = "Unknown Date";
             }
           }
           
+          // 2. 相机型号
           if (camEl) {
             if (exif.Make || exif.Model) {
               let make = exif.Make || "";
               let model = exif.Model || "";
-              // 把 "Apple iPhone 16 Pro" 简写成 "iPhone 16 Pro"
               let camStr = model.startsWith(make) ? model : (make + " " + model).trim();
-              camEl.textContent = camStr.replace("Apple ", "");
+              camEl.textContent = camStr.replace("Apple ", ""); // 把 Apple 去掉更简洁
             } else {
               camEl.textContent = "Unknown Cam";
             }
@@ -645,64 +651,68 @@
         }
       }, 1500);
 
-      exifr.parse(src, ['DateTimeOriginal', 'Make', 'Model', 'FNumber', 'FocalLength', 'ISO', 'LensModel']).then(exif => {
+      exifr.parse(src, true).then(exif => { 
         if (isFinished) return;
         isFinished = true;
         clearTimeout(timeoutId);
 
-        if (!exif || Object.keys(exif).length === 0) {
+        if (!exif) {
           showError("No EXIF Data");
           return;
         }
 
-        // 1. 日期（不变）
+        // 1. 日期（修复字符串解析导致 NaN 的问题）
         let dateStr = "Unknown";
-        if (exif.DateTimeOriginal || exif.CreateDate) {
-          const d = exif.DateTimeOriginal || exif.CreateDate;
-          dateStr = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, '0') + "-" + String(d.getDate()).padStart(2, '0');
+        let rawDate = exif.DateTimeOriginal || exif.CreateDate;
+        if (rawDate) {
+          if (typeof rawDate === 'string') {
+            dateStr = rawDate.substring(0, 10).replace(/:/g, '-');
+          } else if (rawDate instanceof Date) {
+            dateStr = rawDate.getFullYear() + "-" + String(rawDate.getMonth() + 1).padStart(2, '0') + "-" + String(rawDate.getDate()).padStart(2, '0');
+          }
         }
 
-        // 2. 相机（不变）
+        // 2. 相机
         let cameraStr = "Unknown";
         if (exif.Make || exif.Model) {
           cameraStr = ((exif.Make || "") + " " + (exif.Model || "")).trim();
         }
 
-        // --- 修改这里 ---
+        // 3. 镜头（优先读取35mm，没有镜头名就只显示焦距）
         let isApple = (exif.Make || "").toLowerCase().includes("apple");
         let lensStr = "Unknown Lens";
-
         if (isApple) {
-            lensStr = "35mm"; // 如果是 iPhone，直接暴力写死 35mm
+            lensStr = "35mm";
         } else {
-            // 相机（索尼等）正常读取等效或物理焦距
             let focal = exif.FocalLengthIn35mmFormat || exif.FocalLength;
-            let focalStr = focal ? Math.round(focal) + "mm " : "";
-            let lensModel = exif.LensModel || "Unknown Lens";
-            
-            if (focalStr && !lensModel.includes("mm")) {
-                lensStr = focalStr + lensModel;
-            } else {
+            let focalStr = focal ? Math.round(focal) + "mm" : "";
+            let lensModel = exif.LensModel || "";
+
+            if (focalStr && lensModel) {
+                lensStr = focalStr + " " + lensModel;
+            } else if (focalStr) {
+                lensStr = focalStr; 
+            } else if (lensModel) {
                 lensStr = lensModel;
             }
         }
-        
-        if (lensStr.length > 32) {
-           lensStr = lensStr.substring(0, 32) + "...";
-        }
-        // -----------------
+        if (lensStr.length > 32) lensStr = lensStr.substring(0, 32) + "...";
 
-        // 4. 光圈（修复长串小数）
+        // 4. 光圈（修复长串小数，兼容老相机的命名）
         let apertureStr = "Unknown";
-        if (exif.FNumber) {
-           let roundedF = Math.round(exif.FNumber * 10) / 10;
+        let fNum = exif.FNumber || exif.ApertureValue;
+        if (fNum) {
+           let roundedF = Math.round(fNum * 10) / 10;
            apertureStr = "f/" + roundedF;
         }
 
-        // 5. ISO
-        let isoStr = exif.ISO ? "ISO " + exif.ISO : "Unknown";
+        // 5. ISO（兼容老相机的命名）
+        let isoStr = "Unknown";
+        let isoVal = exif.ISO || exif.ISOSpeedRatings;
+        if (isoVal) {
+           isoStr = "ISO " + isoVal;
+        }
 
-        // 更新到页面
         dateEl.textContent = dateStr;
         cameraEl.textContent = cameraStr;
         lensEl.textContent = lensStr.trim();
