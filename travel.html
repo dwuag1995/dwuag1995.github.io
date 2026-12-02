@@ -327,8 +327,31 @@
       // 中国香港
       { id: "hk-hongkong", country: "China", name: "Hong Kong", sub: "Hong Kong 香港", coord: [114.16, 22.31], travel: 0, pilg: [{work:"無間道", count:3}] }
     ];
-
+     
+      // 中国内地
+      { id: "cn-qingdao", country: "China", name: "Qingdao", sub: "Shandong 山東省 青島", coord: [120.38, 36.07], travel: 3, pilg: [] },
+      { id: "cn-beijing", country: "China", name: "Beijing", sub: "Beijing 北京市 北京", coord: [116.40, 39.90], travel: 3, pilg: [] },
+      { id: "cn-tianjin", country: "China", name: "Tianjin", sub: "Tianjin 天津市 天津", coord: [117.20, 39.13], travel: 3, pilg: [] },
+      { id: "cn-langfang", country: "China", name: "Langfang", sub: "Hebei 河北省 廊坊", coord: [116.68, 39.54], travel: 3, pilg: [] },
+      { id: "cn-shanghai", country: "China", name: "Shanghai", sub: "Shanghai 上海市 上海", coord: [121.47, 31.23], travel: 3, pilg: [] },
+      { id: "cn-suzhou", country: "China", name: "Suzhou", sub: "Jiangsu 江蘇省 蘇州", coord: [120.58, 31.30], travel: 3, pilg: [] },
+      { id: "cn-hangzhou", country: "China", name: "Hangzhou", sub: "Zhejiang 浙江省 杭州", coord: [120.15, 30.28], travel: 3, pilg: [] },
+      { id: "cn-nantong", country: "China", name: "Nantong", sub: "Jiangsu 江蘇省 南通", coord: [120.89, 31.98], travel: 3, pilg: [] },
+      { id: "cn-nanjing", country: "China", name: "Nanjing", sub: "Jiangsu 江蘇省 南京", coord: [118.80, 32.06], travel: 3, pilg: [] },
+      { id: "cn-chongqing", country: "China", name: "Chongqing", sub: "Chongqing 重慶市 重慶", coord: [106.55, 29.56], travel: 3, pilg: [] },
+      { id: "cn-guilin", country: "China", name: "Guilin", sub: "Guangxi 廣西省 桂林", coord: [110.29, 25.27], travel: 3, pilg: [] },
+      { id: "cn-changsha", country: "China", name: "Changsha", sub: "Hunan 湖南省 長沙", coord: [112.94, 28.23], travel: 3, pilg: [] },
+      { id: "cn-chengdu", country: "China", name: "Chengdu", sub: "Sichuan 四川省 成都", coord: [104.07, 30.67], travel: 3, pilg: [] },
+      { id: "cn-yuncheng", country: "China", name: "Yuncheng", sub: "Shanxi 山西省 運城", coord: [111.00, 35.03], travel: 3, pilg: [] },
+      { id: "cn-lanzhou", country: "China", name: "Lanzhou", sub: "Gansu 甘肅省 蘭州", coord: [103.83, 36.06], travel: 3, pilg: [] },
+      { id: "cn-foshan", country: "China", name: "Foshan", sub: "Guangdong 廣東省 佛山", coord: [113.12, 23.02], travel: 3, pilg: [] },
+      { id: "cn-guangzhou", country: "China", name: "Guangzhou", sub: "Guangdong 廣東省 廣州", coord: [113.26, 23.13], travel: 3, pilg: [] },
+      { id: "cn-huizhou", country: "China", name: "Huizhou", sub: "Guangdong 廣東省 惠州", coord: [114.42, 23.11], travel: 3, pilg: [] },
+      // 潮州：2张旅行 + 1张巡礼
+      { id: "cn-chaozhou", country: "China", name: "Chaozhou", sub: "Guangdong 廣東省 潮州", coord: [116.63, 23.66], travel: 2, pilg: [{work:"羞羞的铁拳", count:1}] },
     // 【核心修复】：跨电影连续编号
+
+      
     const destinations = cityData.map(d => {
       const dest = {
         id: d.id,
