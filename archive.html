@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archive | David (Daihui) Wu</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111827',
+            muted: '#4B5563',
+            accent: '#1D4ED8',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::selection { background: #1D4ED8; color: #FFFFFF; }
+
+    /* Inverted Light Paper-Space Background */
+    .bg-light-paper {
+      background-color: #F7F7F5;
+      background-image: radial-gradient(ellipse at 50% 0%, #E8ECEF 0%, #F7F7F5 72%);
+    }
+
+    /* Three-Layer Inverted Starfield */
+    .star-layer {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars-bg {
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(17, 24, 39, 0.22), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(17, 24, 39, 0.16), transparent),
+        radial-gradient(1px 1px at 80% 30%, rgba(17, 24, 39, 0.2), transparent),
+        radial-gradient(1px 1px at 70% 80%, rgba(17, 24, 39, 0.14), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(17, 24, 39, 0.22), transparent);
+      background-size: 250px 250px;
+      background-repeat: repeat;
+    }
+
+    .stars-mid {
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 85%, rgba(31, 41, 55, 0.28), transparent),
+        radial-gradient(1.5px 1.5px at 85% 15%, rgba(31, 41, 55, 0.24), transparent),
+        radial-gradient(1.5px 1.5px at 45% 35%, rgba(31, 41, 55, 0.26), transparent);
+      background-size: 400px 400px;
+      background-repeat: repeat;
+      animation: twinkle-mid 6s infinite alternate ease-in-out;
+    }
+
+    .stars-front {
+      background-image:
+        radial-gradient(2px 2px at 20% 40%, rgba(17, 24, 39, 0.32), transparent),
+        radial-gradient(2px 2px at 75% 65%, rgba(17, 24, 39, 0.3), transparent),
+        radial-gradient(2px 2px at 60% 10%, rgba(17, 24, 39, 0.28), transparent);
+      background-size: 600px 600px;
+      background-repeat: repeat;
+      animation: twinkle-front 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle-mid {
+      0% { opacity: 0.35; }
+      100% { opacity: 0.85; }
+    }
+
+    @keyframes twinkle-front {
+      0% { opacity: 0.2; transform: scale(0.95); }
+      100% { opacity: 0.9; transform: scale(1.05); }
+    }
+
+    /* Smooth Expand Animation */
+    .article-body {
+      animation: fadeSlideDown 0.22s ease-out;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-paper text-ink antialiased min-h-screen flex flex-col relative font-sans overflow-x-hidden">
+
+  <!-- Three-Layer Inverted Starfield Background -->
+  <div class="star-layer stars-bg"></div>
+  <div class="star-layer stars-mid"></div>
+  <div class="star-layer stars-front"></div>
+
+  <!-- Top Floating Navigation -->
+  <header class="fixed top-6 left-0 right-0 z-40 flex justify-center pointer-events-none">
+    <nav class="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full bg-white/80 backdrop-blur-md border border-gray-900/10 shadow-xl transition-all duration-300 hover:bg-white">
+
+      <a href="index.html" class="flex items-center justify-center h-10 px-5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <span class="font-bold text-sm text-gray-900 tracking-wide">David Wu</span>
+      </a>
+
+      <div class="w-px h-5 bg-gray-900/10 mx-1"></div>
+
+      <!-- Career -->
+      <a href="career.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-blue-700 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Career</span>
+      </a>
+
+      <!-- Archive (Active) -->
+      <a href="archive.html" class="group flex items-center h-10 px-3.5 rounded-full bg-gray-900/10 transition-colors" aria-current="page">
+        <svg class="w-4 h-4 text-emerald-700 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="ml-2 whitespace-nowrap font-sans text-xs font-medium text-gray-900">Archive</span>
+      </a>
+
+      <!-- Travel -->
+      <a href="travel.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-rose-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Travel</span>
+      </a>
+
+      <!-- Home Bar -->
+      <a href="homebar.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-amber-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14.5v6.5M8.5 21h7M19 4L12 14.5 5 4h14zM16.5 6.5h-9" />
+          <path d="M18.5 2.5l-1.5 1.5" stroke-linecap="round"/>
+          <circle cx="17.5" cy="3.5" r="1" fill="currentColor"/>
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Bar</span>
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-grow w-full max-w-4xl mx-auto px-6 pt-36 pb-24">
+
+    <!-- Header -->
+    <header class="pb-8 border-b border-gray-900/15">
+      <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
+        Writing &amp; Notes Archive <span class="font-normal text-gray-500 text-lg md:text-xl">| 文章与日志归档</span>
+      </h1>
+      <p class="text-sm md:text-[15px] text-gray-700 leading-relaxed mt-3 max-w-2xl">
+        按时间线留存过往发布在各平台的中文文章、观察笔记与随笔。点击任意条目即可原地展开阅读全文，亦可跳转回原平台查看互动。
+      </p>
+
+      <!-- Platform Filter Bar -->
+      <div class="flex flex-wrap items-center gap-2 mt-5" id="filterBar">
+        <button type="button" data-platform="all" onclick="filterPosts('all')"
+          class="filter-btn px-3 py-1 rounded-full text-xs font-medium bg-emerald-700 text-white transition-colors">
+          全部日志
+        </button>
+        <button type="button" data-platform="知乎" onclick="filterPosts('知乎')"
+          class="filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/80 text-gray-700 border border-gray-900/15 hover:bg-white transition-colors">
+          知乎
+        </button>
+        <button type="button" data-platform="小红书" onclick="filterPosts('小红书')"
+          class="filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/80 text-gray-700 border border-gray-900/15 hover:bg-white transition-colors">
+          小红书
+        </button>
+        <button type="button" data-platform="微信公众号" onclick="filterPosts('微信公众号')"
+          class="filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/80 text-gray-700 border border-gray-900/15 hover:bg-white transition-colors">
+          微信公众号
+        </button>
+      </div>
+    </header>
+
+    <!-- Timeline Log List (Zhihu / Quora Inline Expand Style) -->
+    <section class="pt-9">
+      <div class="relative border-l border-gray-900/15 ml-2.5 md:ml-32 space-y-8" id="archiveTimeline">
+
+        <!-- Entry 1 -->
+        <article class="archive-item relative pl-6 md:pl-8" data-platform="知乎">
+          <!-- Timeline Dot -->
+          <span class="timeline-dot absolute -left-[5px] top-6 w-2.5 h-2.5 rounded-full bg-emerald-700 ring-4 ring-[#F7F7F5] transition-colors"></span>
+
+          <!-- Desktop Left Date Label -->
+          <div class="hidden md:block absolute -left-32 top-5 w-24 text-right font-mono text-xs text-gray-500">
+            2026-10
+          </div>
+
+          <!-- Article Card -->
+          <div class="rounded-xl border border-gray-900/10 bg-white/75 hover:bg-white transition-all p-5 md:p-6 shadow-sm">
+            <!-- Meta Row -->
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+              <span class="md:hidden font-mono text-gray-500">2026-10</span>
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-700/15 font-medium">
+                原平台：知乎
+              </span>
+              <span class="text-gray-400">·</span>
+              <span class="text-gray-500">硬科技 / 商业化</span>
+            </div>
+
+            <!-- Title (Click to toggle) -->
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 leading-snug">
+              <button type="button" onclick="toggleArticle(this)" class="text-left hover:text-emerald-700 transition-colors">
+                【示范条目】从实验室样机到可商业化产品：硬科技转化中的常见卡点
+              </button>
+            </h2>
+
+            <!-- Collapsed Excerpt (Zhihu Summary View) -->
+            <div class="article-excerpt mt-2 cursor-pointer" onclick="toggleArticle(this)">
+              <p class="text-sm text-gray-600 leading-relaxed">
+                实验室指标跑通只是第一步，真正决定能否走通商业闭环的，往往是工程放大、成本控制、客户验证周期以及合规与资金路径的匹配。很多科研团队在早期路演时习惯把参数优势放在第一位，却忽略了下游采购方真正关心的良率与替换成本……
+                <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium ml-1 hover:underline">
+                  阅读全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </p>
+            </div>
+
+            <!-- Expanded Full Content (Hidden by default) -->
+            <div class="article-body hidden mt-4 pt-4 border-t border-gray-900/10 space-y-4 text-sm md:text-[15px] text-gray-800 leading-relaxed">
+              <p>
+                在过去几年接触高校实验室孵化项目与早期硬科技投资尽调的过程中，一个非常普遍的现象是：<strong>技术团队往往用“学术论文的逻辑”去讲“商业产品的故事”</strong>。在实验室环境下，我们追求的是极限性能指标（例如更高的转换效率、更低的探测下限）；但在工业界与商业采购体系中，客户往往更看重一致性、良率、供应链稳定性以及综合拥有成本（TCO）。
+              </p>
+              <p>
+                具体来说，从实验室样机（TRL 3–4）跨越到可规模化交付的产品（TRL 7–8），通常会遇到三个核心卡点：
+              </p>
+              <ul class="list-disc list-inside space-y-1.5 text-gray-700 pl-1">
+                <li><strong>工艺放大与非标设备依赖：</strong>实验室里依靠熟练博士生手动调试出来的样品，一旦脱离特定工艺窗口，良率会断崖式下跌。</li>
+                <li><strong>验证周期与现金流错配：</strong>半导体、先进材料或工业能源领域的客户导入周期动辄 12–24 个月，如果早期融资节奏没有覆盖完整验证周期，很容易在临门一脚时资金链承压。</li>
+                <li><strong>“技术替代”而非“痛点解决”：</strong>单纯比现有方案性能提升 15%，往往不足以驱动大企业承担产线切换风险；只有当性能跃迁带来显著降本或满足新规强制要求时，商业化才会真正加速。</li>
+              </ul>
+              <blockquote class="border-l-2 border-emerald-700/60 pl-4 py-1 text-gray-600 italic bg-gray-50/80 rounded-r">
+                “商业化不是把实验室设备搬进工厂，而是围绕真实应用场景重新定义技术边界。”
+              </blockquote>
+              <p class="text-xs text-gray-400">
+                （以上为排版示范正文，正式使用时可直接替换为你的完整文章内容，支持分段、列表、引用与插图。）
+              </p>
+
+              <!-- Bottom Action Bar (Zhihu Style Collapse + Original Link) -->
+              <div class="pt-3 border-t border-gray-900/10 flex items-center justify-between text-xs">
+                <a href="https://www.zhihu.com/people/OperationGenoa" target="_blank" rel="noopener noreferrer"
+                  class="text-gray-500 hover:text-blue-700 transition-colors">
+                  查看知乎原文 ↗
+                </a>
+
+                <button type="button" onclick="toggleArticle(this, true)"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200/80 text-gray-700 font-medium transition-colors">
+                  收起全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 2 -->
+        <article class="archive-item relative pl-6 md:pl-8" data-platform="小红书">
+          <span class="timeline-dot absolute -left-[5px] top-6 w-2.5 h-2.5 rounded-full bg-gray-400 ring-4 ring-[#F7F7F5] transition-colors"></span>
+
+          <div class="hidden md:block absolute -left-32 top-5 w-24 text-right font-mono text-xs text-gray-500">
+            2026-08
+          </div>
+
+          <div class="rounded-xl border border-gray-900/10 bg-white/75 hover:bg-white transition-all p-5 md:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+              <span class="md:hidden font-mono text-gray-500">2026-08</span>
+              <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-700/15 font-medium">
+                原平台：小红书
+              </span>
+              <span class="text-gray-400">·</span>
+              <span class="text-gray-500">城市观察 / 影像</span>
+            </div>
+
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 leading-snug">
+              <button type="button" onclick="toggleArticle(this)" class="text-left hover:text-emerald-700 transition-colors">
+                【示范条目】在欧洲旧城街角做“场景还原”是一种什么体验
+              </button>
+            </h2>
+
+            <div class="article-excerpt mt-2 cursor-pointer" onclick="toggleArticle(this)">
+              <p class="text-sm text-gray-600 leading-relaxed">
+                把镜头对准几十年前电影里的街角与窗框，在快门按下的那一刻，过去虚构的叙事和当下的真实空气撞在了一起。为了还原同一个焦段与透视关系，往往要在石板路上反复退后几步、等一束刚好掠过屋檐的侧光……
+                <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium ml-1 hover:underline">
+                  阅读全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </p>
+            </div>
+
+            <div class="article-body hidden mt-4 pt-4 border-t border-gray-900/10 space-y-4 text-sm md:text-[15px] text-gray-800 leading-relaxed">
+              <p>
+                每次出行前，我都会把喜欢的电影、剧集或游戏里的经典画面截图存进相册。到了当地之后，按着记忆里的建筑轮廓和街道走向去寻找当年的机位，本身就像是一场跨越时空的解谜。
+              </p>
+              <p>
+                真正站到取景地时才会发现，银幕里的画面往往经过了导演对焦段、机位高度甚至光线的精心调度。为了对齐建筑边缘的透视关系，有时需要贴着墙根蹲下，或者在街角等上一班有轨电车驶过。这种“在真实世界里复刻一帧记忆”的过程，让每一座城市都不再只是走马观花的景点。
+              </p>
+
+              <div class="pt-3 border-t border-gray-900/10 flex items-center justify-between text-xs">
+                <a href="https://www.instagram.com/dwuag/" target="_blank" rel="noopener noreferrer"
+                  class="text-gray-500 hover:text-rose-600 transition-colors">
+                  查看原帖 ↗
+                </a>
+
+                <button type="button" onclick="toggleArticle(this, true)"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200/80 text-gray-700 font-medium transition-colors">
+                  收起全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Entry 3 -->
+        <article class="archive-item relative pl-6 md:pl-8" data-platform="微信公众号">
+          <span class="timeline-dot absolute -left-[5px] top-6 w-2.5 h-2.5 rounded-full bg-gray-400 ring-4 ring-[#F7F7F5] transition-colors"></span>
+
+          <div class="hidden md:block absolute -left-32 top-5 w-24 text-right font-mono text-xs text-gray-500">
+            2025-11
+          </div>
+
+          <div class="rounded-xl border border-gray-900/10 bg-white/75 hover:bg-white transition-all p-5 md:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+              <span class="md:hidden font-mono text-gray-500">2025-11</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-700/15 font-medium">
+                原平台：微信公众号
+              </span>
+              <span class="text-gray-400">·</span>
+              <span class="text-gray-500">绿色转型 / 产业</span>
+            </div>
+
+            <h2 class="text-base md:text-lg font-semibold text-gray-900 leading-snug">
+              <button type="button" onclick="toggleArticle(this)" class="text-left hover:text-emerald-700 transition-colors">
+                【示范条目】工业减碳与能源系统：为什么说“算得清账”比喊口号更重要
+              </button>
+            </h2>
+
+            <div class="article-excerpt mt-2 cursor-pointer" onclick="toggleArticle(this)">
+              <p class="text-sm text-gray-600 leading-relaxed">
+                无论是新能源消纳、工商业储能配置还是企业级碳盘查，工业界最终看重的是全生命周期成本、供能可靠性与可执行的落地路径。脱离经济账谈减排，项目往往只能停留在示范阶段……
+                <span class="inline-flex items-center gap-0.5 text-emerald-700 font-medium ml-1 hover:underline">
+                  阅读全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </p>
+            </div>
+
+            <div class="article-body hidden mt-4 pt-4 border-t border-gray-900/10 space-y-4 text-sm md:text-[15px] text-gray-800 leading-relaxed">
+              <p>
+                在推动制造业与商业设施绿色转型的实际项目中，决策层最先问的往往不是“这项技术有多前沿”，而是三个非常务实的问题：<strong>初始资本开支（CAPEX）多少、投资回收期几年、对现有生产连续性有没有影响</strong>。
+              </p>
+              <p>
+                当绿色技术能够通过峰谷电价套利、余热回收节能、或者满足供应链碳足迹准入门槛，直接转化为企业的财务收益与订单竞争力时，转型才会从“外部合规任务”变成“内生商业选择”。
+              </p>
+
+              <div class="pt-3 border-t border-gray-900/10 flex items-center justify-end text-xs">
+                <button type="button" onclick="toggleArticle(this, true)"
+                  class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200/80 text-gray-700 font-medium transition-colors">
+                  收起全文
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-3xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-gray-900/10">
+    <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4 font-mono text-[11px] text-gray-600">
+      <span>© 2026 DAVID WU</span>
+      <span class="hidden md:inline text-gray-400">|</span>
+      <span id="busuanzi_container_site_pv" class="inline-flex items-center gap-1" style="display:inline-flex;">
+        Site Visits: <span id="busuanzi_value_site_pv" class="text-gray-900 font-medium">0</span>
+      </span>
+    </div>
+
+    <div class="flex justify-center gap-6 items-center">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/dwuag/" target="_blank" class="group text-gray-600 hover:text-[#E1306C] transition-colors duration-300" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:scale-110 transition-transform duration-300">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- Zhihu -->
+      <a href="https://www.zhihu.com/people/OperationGenoa" target="_blank" class="group relative inline-flex items-center justify-center w-[22px] h-[22px] transition-colors duration-300" aria-label="Zhihu">
+        <img src="https://cdn.simpleicons.org/zhihu/4B5563" alt="Zhihu" class="w-[22px] h-[22px] object-contain opacity-100 group-hover:opacity-0 group-hover:scale-110 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.nextElementSibling.style.display='inline-block';" />
+        <img src="https://cdn.simpleicons.org/zhihu/0084FF" alt="Zhihu Hover" class="w-[22px] h-[22px] object-contain absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 pointer-events-none" onerror="this.style.display='none';" />
+        <span class="hidden font-mono text-xs font-bold text-gray-600 group-hover:text-[#0084FF]">ZH</span>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/dwuag/" target="_blank" class="group text-gray-600 hover:text-[#0A66C2] transition-colors duration-300" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="transform group-hover:scale-110 transition-transform duration-300">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+      </a>
+
+      <!-- Google Scholar -->
+      <a href="https://scholar.google.com.hk/citations?user=38uGpF8AAAAJ" target="_blank" class="group text-gray-600 hover:text-[#4285F4] transition-colors duration-300" aria-label="Google Scholar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="transform group-hover:scale-110 transition-transform duration-300">
+          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    function toggleArticle(el, scrollBack = false) {
+      const article = el.closest('.archive-item');
+      const excerpt = article.querySelector('.article-excerpt');
+      const body = article.querySelector('.article-body');
+      const dot = article.querySelector('.timeline-dot');
+      const isCollapsed = body.classList.contains('hidden');
+
+      if (isCollapsed) {
+        excerpt.classList.add('hidden');
+        body.classList.remove('hidden');
+        dot.classList.remove('bg-gray-400');
+        dot.classList.add('bg-emerald-700');
+      } else {
+        body.classList.add('hidden');
+        excerpt.classList.remove('hidden');
+        if (scrollBack) {
+          const y = article.getBoundingClientRect().top + window.scrollY - 120;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function filterPosts(platform) {
+      const items = document.querySelectorAll('.archive-item');
+      const btns = document.querySelectorAll('.filter-btn');
+
+      btns.forEach(btn => {
+        const active = btn.dataset.platform === platform;
+        btn.className = active
+          ? 'filter-btn px-3 py-1 rounded-full text-xs font-medium bg-emerald-700 text-white transition-colors'
+          : 'filter-btn px-3 py-1 rounded-full text-xs font-medium bg-white/80 text-gray-700 border border-gray-900/15 hover:bg-white transition-colors';
+      });
+
+      items.forEach(item => {
+        if (platform === 'all' || item.dataset.platform === platform) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+  <!-- Visitor Counter Script -->
+  <script async src="https://events.vercount.one/js"></script>
+  </script>
+  <!-- 回到顶部按钮 (响应式右侧边距版) -->
+  <button id="back-to-top" 
+    class="fixed bottom-8 right-6 md:right-10 lg:right-20 z-[90] flex items-center justify-center w-11 h-11 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-300 shadow-2xl opacity-0 pointer-events-none translate-y-4 group"
+    aria-label="Back to Top">
+    <svg class="w-5 h-5 transform group-hover:scale-125 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+  <!-- 回到顶部逻辑 -->
+  <script>
+    const backToTopBtn = document.getElementById('back-to-top');
+    
+    // 监听滚动事件
+    window.addEventListener('scroll', () => {
+      // 当往下滚超过 400px 时显示按钮
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        // 回到顶部附近时隐藏按钮
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    });
+
+    // 点击平滑回滚到顶部
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,115 +1,810 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>01. Career & Academia | David Wu</title>
+  <title>David (Daihui) Wu | Physics Ph.D. • Consultant • Lecturer</title>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#111827',
+            muted: '#4B5563',
+            accent: '#1D4ED8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    ::selection { background: #1D4ED8; color: #FFFFFF; }
+
+    /* Inverted Light Paper-Space Background */
+    .bg-light-paper {
+      background-color: #F7F7F5;
+      background-image: radial-gradient(ellipse at 50% 0%, #E8ECEF 0%, #F7F7F5 72%);
+    }
+
+    /* Three-Layer Inverted Starfield */
+    .star-layer {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars-bg {
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(17, 24, 39, 0.22), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(17, 24, 39, 0.16), transparent),
+        radial-gradient(1px 1px at 80% 30%, rgba(17, 24, 39, 0.2), transparent),
+        radial-gradient(1px 1px at 70% 80%, rgba(17, 24, 39, 0.14), transparent),
+        radial-gradient(1px 1px at 50% 50%, rgba(17, 24, 39, 0.22), transparent);
+      background-size: 250px 250px;
+      background-repeat: repeat;
+    }
+
+    .stars-mid {
+      background-image:
+        radial-gradient(1.5px 1.5px at 15% 85%, rgba(31, 41, 55, 0.28), transparent),
+        radial-gradient(1.5px 1.5px at 85% 15%, rgba(31, 41, 55, 0.24), transparent),
+        radial-gradient(1.5px 1.5px at 45% 35%, rgba(31, 41, 55, 0.26), transparent);
+      background-size: 400px 400px;
+      background-repeat: repeat;
+      animation: twinkle-mid 6s infinite alternate ease-in-out;
+    }
+
+    .stars-front {
+      background-image:
+        radial-gradient(2px 2px at 20% 40%, rgba(17, 24, 39, 0.32), transparent),
+        radial-gradient(2px 2px at 75% 65%, rgba(17, 24, 39, 0.3), transparent),
+        radial-gradient(2px 2px at 60% 10%, rgba(17, 24, 39, 0.28), transparent);
+      background-size: 600px 600px;
+      background-repeat: repeat;
+      animation: twinkle-front 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes twinkle-mid {
+      0% { opacity: 0.35; }
+      100% { opacity: 0.85; }
+    }
+
+    @keyframes twinkle-front {
+      0% { opacity: 0.2; transform: scale(0.95); }
+      100% { opacity: 0.9; transform: scale(1.05); }
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body class="bg-light-paper text-ink antialiased min-h-screen flex flex-col relative font-sans overflow-x-hidden">
 
-  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between text-xs md:text-sm font-mono-code">
-      <a href="index.html" class="text-slate-900 font-medium hover:text-sky-700">← Hub (david_wu.io)</a>
-      <div class="flex items-center gap-4 md:gap-6">
-        <a href="career.html" class="text-sky-700 font-semibold underline underline-offset-4">01. Career</a>
-        <a href="archive.html" class="text-slate-600 hover:text-slate-950">02. Archive</a>
-        <a href="travel.html" class="text-slate-600 hover:text-slate-950">03. Travel</a>
-        <a href="homebar.html" class="text-slate-600 hover:text-slate-950">04. Bar</a>
+  <!-- Three-Layer Inverted Starfield Background -->
+  <div class="star-layer stars-bg"></div>
+  <div class="star-layer stars-mid"></div>
+  <div class="star-layer stars-front"></div>
+
+  <!-- Top Floating Navigation -->
+  <header class="fixed top-6 left-0 right-0 z-40 flex justify-center pointer-events-none">
+    <nav class="pointer-events-auto flex items-center gap-1 p-1.5 rounded-full bg-white/80 backdrop-blur-md border border-gray-900/10 shadow-xl transition-all duration-300 hover:bg-white">
+
+      <a href="index.html" class="flex items-center justify-center h-10 px-5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <span class="font-bold text-sm text-gray-900 tracking-wide">David Wu</span>
+      </a>
+
+      <div class="w-px h-5 bg-gray-900/10 mx-1"></div>
+
+      <!-- Career (Active) -->
+      <a href="career.html" class="group flex items-center h-10 px-3.5 rounded-full bg-gray-900/10 transition-colors" aria-current="page">
+        <svg class="w-4 h-4 text-blue-700 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        <span class="ml-2 whitespace-nowrap font-sans text-xs font-medium text-gray-900">Career</span>
+      </a>
+
+      <!-- Archive -->
+      <a href="archive.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-emerald-700 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Archive</span>
+      </a>
+
+      <!-- Travel -->
+      <a href="travel.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-rose-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Travel</span>
+      </a>
+
+      <!-- Home Bar -->
+      <a href="homebar.html" class="group flex items-center h-10 px-3.5 rounded-full hover:bg-gray-900/5 transition-colors">
+        <svg class="w-4 h-4 text-gray-600 group-hover:text-amber-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14.5v6.5M8.5 21h7M19 4L12 14.5 5 4h14zM16.5 6.5h-9" />
+          <path d="M18.5 2.5l-1.5 1.5" stroke-linecap="round"/>
+          <circle cx="17.5" cy="3.5" r="1" fill="currentColor"/>
+        </svg>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 group-hover:ml-2 transition-all duration-300 ease-out font-sans text-xs font-medium text-gray-900">Bar</span>
+      </a>
+
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-grow w-full max-w-4xl mx-auto px-6 pt-36 pb-24">
+
+    <!-- Header / Intro Block -->
+    <header class="pb-10 border-b border-gray-900/15">
+      <div class="mb-5">
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">
+          David (Daihui) Wu <span class="font-normal text-gray-500 text-xl md:text-2xl">| 吴岱晖</span>
+        </h1>
+        <p class="text-sm font-medium text-blue-800 mt-1">
+          Physics Ph.D. &bull; Consultant (HKPC) &bull; Part-time Lecturer (HKMU)
+        </p>
       </div>
-    </div>
-  </nav>
 
-  <main class="max-w-5xl mx-auto px-6 py-16">
-    <div class="mb-12">
-      <span class="font-mono-code text-xs text-sky-700 uppercase tracking-wider">// 01. Career & Academia</span>
-      <h1 class="text-3xl md:text-4xl font-bold text-slate-950 mt-2">David Wu, Ph.D.</h1>
-      <p class="font-mono-code text-xs md:text-sm text-slate-600 mt-2">
-        HKUST PhD | Renewable Energy • Advanced Materials • Microelectronics | Industry-Academia Partnerships | HKPC | CFA Sustainable Investing
-      </p>
-      <p class="text-slate-600 mt-4 max-w-3xl leading-relaxed">
-        Bridging laboratory physics and commercial deployment. Combining semiconductor/nanomaterials research with energy transition consulting, technical due diligence, and ecosystem building in Hong Kong.
-      </p>
-    </div>
+      <div class="flex flex-col md:flex-row items-start gap-8">
+        <!-- Left: Bio Paragraphs (Justified on Desktop) -->
+        <div class="flex-1 space-y-3.5 text-sm md:text-[15px] text-gray-700 leading-relaxed md:text-justify">
+          <p>
+            I am a physicist-turned-consultant and educator specializing in deep-tech commercialization, commercial strategy, and sustainable industrial operations across Hong Kong and the Greater Bay Area.
+          </p>
+          <p>
+            Currently, I serve as a Consultant at the Hong Kong Productivity Council (HKPC), where I lead government-funded R&D and green transformation programmes, while also serving as a Part-time Lecturer in the School of Science and Technology at Hong Kong Metropolitan University (HKMU), teaching graduate-level coursework on <em>Green Technology and Climate Change</em> (ENVR 8942SCF). Prior to HKPC, I worked in management and technical consulting, focusing on commercial strategy and technical due diligence for venture capital investments.
+          </p>
+          <p>
+            I earned my Ph.D. in Nano Science and Technology and B.Sc. in Applied Physics and Global China Studies from the Hong Kong University of Science and Technology (HKUST), and hold the CFA Sustainable Investing credential.
+          </p>
+        </div>
 
-    <div class="grid md:grid-cols-12 gap-10">
-      <div class="md:col-span-7 space-y-8">
-        <h2 class="font-mono-code text-xs uppercase tracking-widest text-slate-400 border-b border-slate-200 pb-2">
-          // Experience & Education
-        </h2>
-        <div class="relative pl-6 border-l-2 border-slate-200 space-y-8">
-          <div>
-            <span class="font-mono-code text-xs text-sky-700">Dec 2024 – Nov 2026</span>
-            <h3 class="text-lg font-semibold text-slate-900">Consultant, Carbon Neutrality Management</h3>
-            <p class="text-sm text-slate-500 mb-2">Hong Kong Productivity Council (HKPC) • Green Living & Innovation Division</p>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Led studies on Battery Energy Storage Systems (BESS), Vehicle-to-Grid (V2G) integration, MEELS, hydrogen fuel cells, GHG accounting, and Life Cycle Assessments (LCA).
-            </p>
+        <!-- Right: Wide Portrait Card + Download CV -->
+        <div class="w-full md:w-72 flex-shrink-0 flex flex-col items-center">
+          <div class="w-full aspect-[4/3] rounded-xl overflow-hidden border-2 border-white shadow-md bg-white">
+            <img
+              src="assets/career/profile.jpg"
+              alt="David (Daihui) Wu"
+              class="w-full h-full object-cover scale-[1.06]"
+            />
           </div>
-          <div>
-            <span class="font-mono-code text-xs text-sky-700">Aug 2023 – Dec 2024</span>
-            <h3 class="text-lg font-semibold text-slate-900">Climate Transition Technology Specialist</h3>
-            <p class="text-sm text-slate-500 mb-2">Allied Sustainability and Environmental Consultants Group</p>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Conducted technical due diligence (TDD), IP moat evaluations, and commercial risk analyses for clean-tech and deep-tech projects.
-            </p>
+
+          <a
+            href="assets/David_Wu_CV.pdf"
+            download="David_Wu_CV.pdf"
+            class="mt-3.5 inline-flex items-center justify-center w-full py-2 px-4 rounded-lg border border-blue-700/25 bg-blue-50/60 hover:bg-blue-700 hover:text-white text-sm font-medium text-blue-700 transition-colors"
+          >
+            Download CV (PDF) &rarr;
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Industry & Consulting Experience -->
+    <section class="py-9 border-b border-gray-900/15">
+      <h2 class="text-xl font-semibold text-blue-800 mb-6">Experience</h2>
+
+      <div class="space-y-8">
+        <!-- HKPC -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Consultant (Technology Commercialization &amp; Funding Lead)</div>
+              <div class="text-sm text-gray-600 mt-0.5">Hong Kong Productivity Council (HKPC)</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Dec 2024 &ndash; Present</span>
           </div>
-          <div>
-            <span class="font-mono-code text-xs text-slate-500">Ph.D. (2023) & B.Sc.</span>
-            <h3 class="text-lg font-semibold text-slate-900">Ph.D. in Nano Science and Technology</h3>
-            <p class="text-sm text-slate-500 mb-2">The Hong Kong University of Science and Technology (HKUST)</p>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              Department of Physics. Semiconductor fabrication and wafer processing at the Nanosystem Fabrication Facility (NFF). Minor in Humanities.
-            </p>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            Lead HKD 10M+ public innovation funding portfolios (ITSP, CRS, TSF, PASS), university-industry tech transfer across deep-tech and advanced materials, and 100+ trilingual industry roadshows and workshops for 6,000+ stakeholders.
+          </p>
+
+          <!-- Media Thumbnails -->
+          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/hkpc_1.jpg"
+              data-title="ECF F&amp;B Industry Carbon Neutral Programme"
+              data-desc="Funded by the Environment and Conservation Fund (ECF), organised by the Hong Kong Federation of Restaurants &amp; Related Trades (HKFRT), and co-organised by HKPC, this initiative mobilised 1,056 alliance members, assessed and recognised 373 restaurants as 'Carbon Pioneers', and engaged over 1,000 participants across 8 industry events to advance Hong Kong's 2050 carbon neutrality roadmap."
+              data-link="https://www.facebook.com/FBIndustryCarbonNeutralProgramme/posts/%E7%92%B0%E5%A2%83%E5%8F%8A%E8%87%AA%E7%84%B6%E4%BF%9D%E8%82%B2%E5%9F%BA%E9%87%91%E8%B3%87%E5%8A%A9%E9%A4%90%E9%A3%B2%E6%A5%AD%E7%A2%B3%E4%B8%AD%E5%92%8C%E8%A8%88%E5%8A%83-%E9%A4%90%E9%A3%B2%E6%A5%AD%E7%A2%B3%E4%B8%AD%E5%92%8C%E6%A5%AD%E7%95%8C%E6%94%9C%E6%89%8B%E8%88%87%E4%BD%A0%E5%90%8C%E8%A1%8C-%E5%98%89%E8%A8%B1%E5%85%B8%E7%A6%AE%E6%9A%A8%E7%A0%94%E8%A8%8E%E6%9C%83-%E5%9C%93%E6%BB%BF%E8%88%89%E8%A1%8C%E7%94%B1%E7%92%B0%E5%A2%83%E5%8F%8A%E8%87%AA%E7%84%B6%E4%BF%9D%E8%82%B2%E5%9F%BA%E9%87%91%E5%9F%BA%E9%87%91%E8%B3%87%E5%8A%A9%E9%A6%99%E6%B8%AF%E9%A4%90%E9%A3%B2%E8%81%AF%E6%A5%AD%E5%8D%94%E6%9C%83%E9%A4%90%E9%A3%B2%E8%81%AF%E4%B8%BB%E8%BE%A6%E9%A6%99%E6%B8%AF%E7%94%9F%E7%94%A2%E5%8A%9B/122164658876384875/"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/hkpc_1.jpg" alt="F&B Industry Carbon Neutral Programme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">F&amp;B Carbon Neutral Programme</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click to view details &amp; link</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/hkpc_2.jpg"
+              data-title="HKPC Launches Hong Kong's First Low-Altitude Economy Tech Hall"
+              data-desc="Positioned as an 'Exhibition × Sandbox × Go Global' one-stop I&amp;T platform at the HKPC Building, the Tech Hall showcases nearly 20 cutting-edge technologies from Hong Kong and the Mainland across eVTOL, unmanned aircraft, materials and manufacturing, air traffic management, and low-altitude digital infrastructure, aligning with the Government's regulatory sandbox policy."
+              data-link="https://www.hkpc.org/en/about-us/media-centre/press-releases/2025/low-altitude-economy-tech-hall"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/hkpc_2.jpg" alt="Low-Altitude Economy Tech Hall" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">Low-Altitude Economy Tech Hall</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click to view details &amp; link</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/hkpc_3.jpg"
+              data-title="HKPC Launches 'The Cradle – Go Global Service Centre'"
+              data-desc="Co-established with the Zhongguancun Beijing-Hong Kong-Macao Youth Innovation Centre, NICE, and the Greater Bay Area National Centre of Technology Innovation, The Cradle provides one-stop support for Hong Kong and Mainland tech enterprises—spanning international standards alignment, product localisation, IP protection, and overseas regulatory compliance."
+              data-link="https://www.hkpc.org/en/support-resource/support-centres/the-cradle"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/hkpc_3.jpg" alt="The Cradle Go Global Service Centre" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">'The Cradle' Go Global Centre</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click to view details &amp; link</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- AEC -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Technology Specialist</div>
+              <div class="text-sm text-gray-600 mt-0.5">Allied Sustainability and Environmental Consultants Group Limited (AEC)</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Aug 2023 &ndash; Dec 2024</span>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            Conducted technical due diligence and IP moat assessments for the Group's VC arm on deep-tech and climate-tech deals, alongside techno-economic feasibility studies and joint-venture commercialization advisory.
+          </p>
+
+          <!-- Media Thumbnails (4 items) -->
+          <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/aec_1.jpg"
+              data-title="Exploring New Opportunities and Partnerships in the Middle East"
+              data-desc="Aligning with the HKSAR Government's push to deepen economic and I&amp;T ties with Gulf Cooperation Council (GCC) states, AEC expanded its Middle East footprint—establishing a Dubai office and exploring green building and sustainability partnerships across the UAE, Qatar, and Kuwait."
+              data-link="https://www.tkww.hk/a/202505/16/AP68268906e4b0fbda9a1f576c.html"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/aec_1.jpg" alt="Middle East Partnerships" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">Middle East Partnerships</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/aec_2.jpg"
+              data-title="2024 Hong Kong Green Finance Association (HKGFA) Annual Forum"
+              data-desc="AEC Group participated in the 2024 HKGFA Annual Forum to promote zero-carbon transition strategies, sustainable finance alignment, and corporate decarbonization pathways."
+              data-link="https://www.linkedin.com/feed/update/urn:li:activity:7250324230523781121/"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/aec_2.jpg" alt="HKGFA Annual Forum" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">HKGFA Annual Forum 2024</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/aec_3.jpg"
+              data-title="Eco Expo Asia 2024"
+              data-desc="Showcasing cutting-edge environmental solutions, climate transition technologies, and innovative ESG advisory services at Eco Expo Asia 2024."
+              data-link="https://www.linkedin.com/feed/update/urn:li:activity:7257602946492715010/"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/aec_3.jpg" alt="Eco Expo Asia 2024" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">Eco Expo Asia 2024</p>
+              </div>
+            </button>
+
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/aec_4.jpg"
+              data-title="GITEX Expand North Star in Dubai"
+              data-desc="AEC Group received the ESG Leader Award at the ABCD-GITEX HK Delegation Awards in Dubai and signed MOUs with Achelous Pure Metal Co. Ltd. and HKUIT to advance environmental sustainability and smart city development."
+              data-link="https://www.linkedin.com/feed/update/urn:li:activity:7254325148936228865/"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/aec_4.jpg" alt="GITEX Expand North Star" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">GITEX Expand North Star</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- HKUST Graduate Researcher -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Graduate Researcher (Semiconductor Fabrication &amp; Tech Transfer)</div>
+              <div class="text-sm text-gray-600 mt-0.5">Department of Physics, The Hong Kong University of Science and Technology (HKUST)</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Aug 2018 &ndash; Aug 2023</span>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            Executed wafer fabrication (photolithography, thin-film deposition, etching) and R&amp;D in MEMS, nanomaterials, and active matter, while pitching lab technologies to GBA innovation hubs (HKSTP, Cyberport, Qianhai).
+          </p>
+
+          <!-- Media Thumbnail -->
+          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/hkust_research_1.jpg"
+              data-title="Research Insights: Modelling Chiral Living Matter with Grass Seed"
+              data-desc="Careful studies of seed particle motion on a vibrating stage performed by Dr. Wu under the guidance of Prof. Yilong Han revealed that an active Brownian dynamics model accurately captures chiral active matter dynamics."
+              data-link="https://physics.hkust.edu.hk/news/research-insights-modelling-chiral-living-matter-grass-seed"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/hkust_research_1.jpg" alt="HKUST Research Insights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">HKUST Physics Research Feature</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click to view details &amp; link</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- CLEARWATERBAY -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Research Officer</div>
+              <div class="text-sm text-gray-600 mt-0.5">CLEARWATERBAY Biomaterials Ltd., Huizhou</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Oct 2017 &ndash; Jan 2018</span>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            Built the company's R&amp;D lab, supervised four research assistants, improved silver nanowire and water-purification performance by 30%, and helped secure RMB 1M government funding.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Teaching -->
+    <section class="py-9 border-b border-gray-900/15">
+      <h2 class="text-xl font-semibold text-blue-800 mb-6">Teaching</h2>
+
+      <div class="space-y-8">
+        <!-- HKMU -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Part-time Lecturer</div>
+              <div class="text-sm text-gray-600 mt-0.5">School of Science and Technology, Hong Kong Metropolitan University (HKMU)</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Dec 2026 &ndash; Present</span>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            <strong>Course:</strong> <em>Green Technology and Climate Change</em> (ENVR 8942SCF, Postgraduate). Deliver lectures, case studies, and field learning on China's dual-carbon strategy, zero-carbon energy systems, industrial decarbonization (CCUS/hydrogen), and AI-driven climate governance.
+          </p>
+
+          <!-- HKMU Course Card -->
+          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/hkmu_1.jpg"
+              data-title="ENVR 8942SCF: Green Technology and Climate Change (HKMU)"
+              data-desc="A postgraduate course at HKMU's School of Science and Technology examining China's dual-carbon policy framework, zero-carbon energy integration, industrial decarbonization (CCUS &amp; circular tech), negative-emission solutions, and AI-enabled climate governance through interactive lectures, field visits, and applied capstone projects."
+              data-link="https://www.hkmu.edu.hk/tc/admissions/course-info/envr-8942scf/"
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/hkmu_1.jpg" alt="HKMU ENVR 8942SCF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">ENVR 8942SCF Course Overview</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Click to view syllabus &amp; link</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- HKUST TA (Moved Best TA Award here) -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Graduate Teaching Assistant</div>
+              <div class="text-sm text-gray-600 mt-0.5">Department of Physics, The Hong Kong University of Science and Technology (HKUST)</div>
+            </div>
+            <span class="text-sm text-gray-600 whitespace-nowrap">Sep 2018 &ndash; Dec 2021</span>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed mt-2">
+            Conducted undergraduate physics tutorials and laboratory sessions; recipient of the <strong>HKUST Best Teaching Assistant Award</strong> for three consecutive years (2019&ndash;2021).
+          </p>
+
+          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/edu_best_ta.jpg"
+              data-title="HKUST Best Teaching Assistant Award (2019–2021)"
+              data-desc="Awarded the Best Teaching Assistant Award by the Department of Physics at HKUST for three consecutive academic years (2019–2021) in recognition of excellence in undergraduate tutorials and lab instruction."
+              data-link=""
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/edu_best_ta.jpg" alt="Best Teaching Assistant Award" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">Best Teaching Assistant Award</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">HKUST Department of Physics (2019&ndash;2021)</p>
+              </div>
+            </button>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="md:col-span-5 space-y-6">
-        <h2 class="font-mono-code text-xs uppercase tracking-widest text-slate-400 border-b border-slate-200 pb-2">
-          // Publications, Code & Stack
-        </h2>
+    <!-- 3. Education -->
+    <section class="py-9 border-b border-gray-900/15">
+      <h2 class="text-xl font-semibold text-blue-800 mb-6">Education</h2>
 
-        <div class="p-5 bg-white border border-slate-200 rounded-lg">
-          <span class="font-mono-code text-[11px] px-2 py-0.5 bg-sky-50 text-sky-700 rounded">NATURE COMMUNICATIONS • 2025</span>
-          <h4 class="font-semibold text-slate-900 mt-2 text-sm">Percolation transition in entangled granular networks</h4>
-          <p class="text-xs text-slate-500 mt-1">Vol. 16, Article 11410 • Co-author</p>
+      <div class="space-y-7 text-sm">
+        <!-- PhD -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">The Hong Kong University of Science and Technology (HKUST)</div>
+              <div class="text-gray-700 mt-0.5">Ph.D. in Nano Science and Technology</div>
+            </div>
+            <span class="text-gray-600 whitespace-nowrap">Sep 2018 &ndash; Jun 2023</span>
+          </div>
+
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/thesis_defense.jpg"
+              data-title="Ph.D. Thesis Defense with Prof. Yilong Han"
+              data-desc="Celebratory moment following my Ph.D. thesis defense in Nano Science and Technology at HKUST with my supervisor, Prof. Yilong Han."
+              data-link=""
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/thesis_defense.jpg" alt="Ph.D. Thesis Defense with Prof. Yilong Han" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">Ph.D. Thesis Defense</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">With Supervisor Prof. Yilong Han</p>
+              </div>
+            </button>
+          </div>
         </div>
 
-        <div class="p-5 bg-white border border-slate-200 rounded-lg">
-          <div class="flex items-center justify-between">
-            <span class="font-mono-code text-[11px] px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded">OPEN SOURCE</span>
-            <a href="https://github.com/dwuag1995/iPhone-PC-Photo-Sorter" target="_blank" class="font-mono-code text-xs text-sky-600 hover:underline">GitHub ↗</a>
+        <!-- BSc -->
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div>
+            <div class="font-semibold text-gray-900">The Hong Kong University of Science and Technology (HKUST)</div>
+            <div class="text-gray-700 mt-0.5">B.Sc. in Applied Physics, Minor in Humanities</div>
           </div>
-          <h4 class="font-semibold text-slate-900 mt-2 text-sm">iPhone-PC-Photo-Sorter</h4>
-          <p class="text-xs text-slate-600 mt-1">Windows Batch & PowerShell script to organize iPhone media exports, pair Live Photos, filter screenshots via EXIF, and clean residual files.</p>
+          <span class="text-gray-600 whitespace-nowrap">Sep 2013 &ndash; Jun 2018</span>
         </div>
 
-        <div class="p-5 bg-white border border-slate-200 rounded-lg space-y-3">
-          <div class="text-xs font-mono-code text-slate-500">CREDENTIALS</div>
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded">CFA Sustainable Investing</span>
-            <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded">ESGCP</span>
-            <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded">HKMC Mediation Cert.</span>
+        <!-- ISU Exchange -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold text-gray-900">Iowa State University</div>
+              <div class="text-gray-700 mt-0.5">Exchange Study (Ames, IA, United States)</div>
+            </div>
+            <span class="text-gray-600 whitespace-nowrap">Jan 2016 &ndash; May 2016</span>
           </div>
-          <div class="text-xs font-mono-code text-slate-500 pt-2">TOOLS</div>
-          <div class="flex flex-wrap gap-1.5 font-mono-code text-[11px]">
-            <span class="px-2 py-1 bg-slate-50 border border-slate-200 rounded">Python</span>
-            <span class="px-2 py-1 bg-slate-50 border border-slate-200 rounded">MATLAB</span>
-            <span class="px-2 py-1 bg-slate-50 border border-slate-200 rounded">C++</span>
-            <span class="px-2 py-1 bg-slate-50 border border-slate-200 rounded">COMSOL</span>
-            <span class="px-2 py-1 bg-slate-50 border border-slate-200 rounded">SolidWorks</span>
+
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="openMediaModal(this)"
+              data-img="assets/career/ISU.jpg"
+              data-title="Exchange Semester at Iowa State University (Spring 2016)"
+              data-desc="Campus life and academic exchange experience at Iowa State University in Ames, Iowa during Spring 2016."
+              data-link=""
+              class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+              <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+                <img src="assets/career/ISU.jpg" alt="Iowa State University Exchange" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              </div>
+              <div class="p-2.5">
+                <p class="text-xs font-medium text-gray-900 line-clamp-1 group-hover:text-blue-700">ISU Exchange Campus Life</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Ames, Iowa &bull; Spring 2016</p>
+              </div>
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- 4. Selected Publications -->
+    <section class="py-9 border-b border-gray-900/15">
+      <h2 class="text-xl font-semibold text-blue-800 mb-5">Selected Publications</h2>
+
+      <ol class="list-decimal list-inside space-y-3 text-sm text-gray-700 leading-relaxed">
+        <li>
+          Wu D, Kim S &amp; Han Y. <span class="text-gray-900 font-medium">Percolation transition in entangled granular networks.</span> <em>Nature Communications</em>, 16, 11410 (2025).
+          <a href="https://www.nature.com/articles/s41467-025-66228-3" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline ml-1">[Paper &nearr;]</a>
+        </li>
+        <li>
+          Wu D, Chan C W, Qiao K, et al. <span class="text-gray-900 font-medium">Chiral active particles are sensitive reporters to environmental geometry.</span> <em>Nature Communications</em>, 15(1): 1406 (2024).
+          <a href="https://www.nature.com/articles/s41467-024-45531-5" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline ml-1">[Paper &nearr;]</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Leadership & Extracurricular Activities -->
+    <section class="py-9 border-b border-gray-900/15">
+      <h2 class="text-xl font-semibold text-blue-800 mb-6">Leadership &amp; Campus Activities</h2>
+
+      <div class="space-y-4 text-sm text-gray-700">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div><span class="font-semibold text-gray-900">Senior Peer Counselor &amp; UG Hall II Tutor</span> &mdash; HKUST</div>
+          <span class="text-gray-600 whitespace-nowrap">Aug 2018 &ndash; Aug 2023</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div><span class="font-semibold text-gray-900">IC/LC Helper</span> (HKUST Library Outstanding Student Helper Award 2017) &mdash; HKUST</div>
+          <span class="text-gray-600 whitespace-nowrap">Sep 2015 &ndash; Jun 2017</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div><span class="font-semibold text-gray-900">Student Ambassador</span> &mdash; HKUST</div>
+          <span class="text-gray-600 whitespace-nowrap">Feb 2015 &ndash; Jan 2016</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div><span class="font-semibold text-gray-900">President</span> &mdash; Model United Nations Club, HKUSTSU</div>
+          <span class="text-gray-600 whitespace-nowrap">Jan 2014 &ndash; Feb 2015</span>
+        </div>
+      </div>
+
+      <!-- Campus Activity Thumbnails (6 items) -->
+      <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/hall_tutor_1.jpg"
+          data-title="UG Hall II Tutor (2018–2023)"
+          data-desc="Served as Residential Tutor at UG Hall II, HKUST, mentoring undergraduate residents and organizing hall community and cultural activities."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/hall_tutor_1.jpg" alt="UG Hall 2 Tutor 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">UG Hall II Tutor</p></div>
+        </button>
+
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/hall_tutor_2.jpg"
+          data-title="UG Hall II Community &amp; Peer Mentoring"
+          data-desc="Residential life and peer counseling initiatives at HKUST UG Hall II."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/hall_tutor_2.jpg" alt="UG Hall 2 Tutor 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">Hall Community Activities</p></div>
+        </button>
+
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/hall_tutor_3.jpg"
+          data-title="UG Hall II Residential Life"
+          data-desc="Student support and residential hall events during Ph.D. tenure at HKUST."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/hall_tutor_3.jpg" alt="UG Hall 2 Tutor 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">Peer Counseling &amp; Hall Events</p></div>
+        </button>
+
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/bsc_library.jpg"
+          data-title="HKUST Library Outstanding Student Helper Award (2017)"
+          data-desc="Recognized for outstanding service as Information Commons / Learning Commons (IC/LC) Helper at HKUST Library."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/bsc_library.jpg" alt="Library Outstanding Student Helper" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">Library Outstanding Helper (2017)</p></div>
+        </button>
+
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/bsc_ambassador.jpg"
+          data-title="HKUST Student Ambassador (2015–2016)"
+          data-desc="Represented HKUST in official university receptions, campus tours, and outreach initiatives."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/bsc_ambassador.jpg" alt="HKUST Student Ambassador" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">HKUST Student Ambassador</p></div>
+        </button>
+
+        <button type="button" onclick="openMediaModal(this)"
+          data-img="assets/career/bsc_mun.jpg"
+          data-title="President — Model United Nations Club, HKUSTSU (2014–2015)"
+          data-desc="Led the Model United Nations Club at HKUST Students' Union, organizing inter-university conferences and diplomatic simulations."
+          data-link=""
+          class="group text-left rounded-lg overflow-hidden border border-gray-900/15 bg-white/70 hover:bg-white hover:shadow-md transition-all">
+          <div class="aspect-[16/10] overflow-hidden bg-gray-100">
+            <img src="assets/career/bsc_mun.jpg" alt="Model United Nations Club President" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-2"><p class="text-xs font-medium text-gray-900 line-clamp-1">President, MUN Club (2014–2015)</p></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. Credentials, Languages & Tools -->
+    <section class="pt-9">
+      <h2 class="text-xl font-semibold text-blue-800 mb-5">Credentials, Languages &amp; Tools</h2>
+
+      <div class="space-y-3 text-sm text-gray-700 leading-relaxed">
+        <p>
+          <span class="font-semibold text-gray-900">Credentials:</span> CFA Certificate in Sustainable Investing, ESG Certified Professional, Mental Health First Aid (MHFA), Mediation Skills Certificate (HKMC).
+        </p>
+        <p>
+          <span class="font-semibold text-gray-900">Languages:</span> English (Fluent), Mandarin (Native; Putonghua Proficiency Test Grade 1-B), Cantonese (Fluent).
+        </p>
+        <p>
+          <span class="font-semibold text-gray-900">Tools &amp; Coding:</span> Python, MATLAB, C++, COMSOL Multiphysics, SolidWorks, DaVinci Resolve, Photoshop, Premiere, Microsoft Office.
+        </p>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Lightbox Modal -->
+  <div id="mediaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-gray-950/75 backdrop-blur-sm p-4" onclick="closeMediaModal(event)">
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-200" onclick="event.stopPropagation()">
+      <button type="button" onclick="forceCloseModal()" aria-label="Close modal"
+        class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-gray-900/70 text-white hover:bg-gray-900 flex items-center justify-center text-sm transition-colors">
+        &times;
+      </button>
+
+      <div class="bg-gray-100 max-h-[60vh] flex items-center justify-center overflow-hidden">
+        <img id="modalImg" src="" alt="" class="w-full h-full max-h-[60vh] object-contain" />
+      </div>
+
+      <div class="p-6">
+        <h3 id="modalTitle" class="text-lg font-semibold text-gray-900"></h3>
+        <p id="modalDesc" class="text-sm text-gray-700 leading-relaxed mt-2"></p>
+        <div id="modalLinkWrap" class="mt-4 pt-3 border-t border-gray-100 flex justify-end">
+          <a id="modalLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline underline-offset-4">
+            View Original Post / News &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 w-full max-w-3xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6 border-t border-gray-900/10">
+    <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4 font-mono text-[11px] text-gray-600">
+      <span>© 2026 DAVID WU</span>
+      <span class="hidden md:inline text-gray-400">|</span>
+      <span id="busuanzi_container_site_pv" class="inline-flex items-center gap-1" style="display:inline-flex;">
+        Site Visits: <span id="busuanzi_value_site_pv" class="text-gray-900 font-medium">0</span>
+      </span>
+    </div>
+
+    <div class="flex justify-center gap-6 items-center">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/dwuag/" target="_blank" class="group text-gray-600 hover:text-[#E1306C] transition-colors duration-300" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="transform group-hover:scale-110 transition-transform duration-300">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <!-- Zhihu -->
+      <a href="https://www.zhihu.com/people/OperationGenoa" target="_blank" class="group relative inline-flex items-center justify-center w-[22px] h-[22px] transition-colors duration-300" aria-label="Zhihu">
+        <img src="https://cdn.simpleicons.org/zhihu/4B5563" alt="Zhihu" class="w-[22px] h-[22px] object-contain opacity-100 group-hover:opacity-0 group-hover:scale-110 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.nextElementSibling.style.display='inline-block';" />
+        <img src="https://cdn.simpleicons.org/zhihu/0084FF" alt="Zhihu Hover" class="w-[22px] h-[22px] object-contain absolute inset-0 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 pointer-events-none" onerror="this.style.display='none';" />
+        <span class="hidden font-mono text-xs font-bold text-gray-600 group-hover:text-[#0084FF]">ZH</span>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/dwuag/" target="_blank" class="group text-gray-600 hover:text-[#0A66C2] transition-colors duration-300" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="transform group-hover:scale-110 transition-transform duration-300">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+        </svg>
+      </a>
+
+      <!-- Google Scholar -->
+      <a href="https://scholar.google.com.hk/citations?user=38uGpF8AAAAJ" target="_blank" class="group text-gray-600 hover:text-[#4285F4] transition-colors duration-300" aria-label="Google Scholar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" class="transform group-hover:scale-110 transition-transform duration-300">
+          <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Lightbox Script -->
+  <script>
+    function openMediaModal(btn) {
+      const modal = document.getElementById('mediaModal');
+      const img = document.getElementById('modalImg');
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const linkWrap = document.getElementById('modalLinkWrap');
+      const link = document.getElementById('modalLink');
+
+      img.src = btn.dataset.img;
+      img.alt = btn.dataset.title;
+      title.textContent = btn.dataset.title;
+      desc.textContent = btn.dataset.desc;
+
+      if (btn.dataset.link && btn.dataset.link.trim() !== '') {
+        link.href = btn.dataset.link;
+        linkWrap.classList.remove('hidden');
+      } else {
+        linkWrap.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseModal() {
+      const modal = document.getElementById('mediaModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeMediaModal(e) {
+      if (e.target.id === 'mediaModal') {
+        forceCloseModal();
+      }
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') forceCloseModal();
+    });
+  </script>
+
+  <!-- Visitor Counter Script -->
+  <script async src="https://events.vercount.one/js"></script>
+  </script>
+  <!-- 回到顶部按钮 (响应式右侧边距版) -->
+  <button id="back-to-top" 
+    class="fixed bottom-8 right-6 md:right-10 lg:right-20 z-[90] flex items-center justify-center w-11 h-11 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-gray-400 hover:text-white hover:bg-white/10 transition-all duration-300 shadow-2xl opacity-0 pointer-events-none translate-y-4 group"
+    aria-label="Back to Top">
+    <svg class="w-5 h-5 transform group-hover:scale-125 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+  </button>
+  <!-- 回到顶部逻辑 -->
+  <script>
+    const backToTopBtn = document.getElementById('back-to-top');
+    
+    // 监听滚动事件
+    window.addEventListener('scroll', () => {
+      // 当往下滚超过 400px 时显示按钮
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      } else {
+        // 回到顶部附近时隐藏按钮
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      }
+    });
+
+    // 点击平滑回滚到顶部
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
 </body>
 </html>
