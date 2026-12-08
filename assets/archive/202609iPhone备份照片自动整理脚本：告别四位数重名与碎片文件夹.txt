@@ -1,6 +1,6 @@
 date: 2026-11
 platform: B站
-category: 数码折腾 / 效率工具
+category: 数码 / 效率工具
 link: https://www.bilibili.com/video/BV1E1bT6oEAL
 title: iPhone 备份照片自动整理脚本：告别四位数重名与碎片文件夹
 excerpt: 把 iPhone 照片复制到电脑备份时，按月份切分的碎片文件夹、四位数编号重名、Live Photo 拆散以及 AAE/网图/截图混杂让人崩溃。为此自己写了一个零门槛自动化整理脚本，放入根目录双击即可运行，按拍摄时间重命名并归类至 DCIM、Screenshots 与 Saved，已开源至 GitHub。
