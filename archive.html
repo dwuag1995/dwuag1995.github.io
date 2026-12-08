@@ -305,7 +305,10 @@
     }
 
     function getPlatformBadgeStyle(platform) {
-      if (platform.includes('知乎')) return 'bg-blue-50 text-blue-700 border-blue-700/15';
+       if (platform.includes('知乎')) return 'bg-blue-50 text-blue-700 border-blue-700/15';
+       if (platform.includes('B站') || platform.includes('哔哩哔哩') || platform.toLowerCase().includes('bilibili')) {
+        return 'bg-pink-50 text-[#FB7299] border-[#FB7299]/25';
+      }
       if (platform.includes('似水流年')) return 'bg-amber-50 text-amber-800 border-amber-700/20';
       return 'bg-gray-100 text-gray-700 border-gray-900/15';
     }
