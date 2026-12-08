@@ -1,4 +1,4 @@
-date: 2026-11
+date: 2026-09
 platform: B站
 category: 数码 / 效率工具
 link: https://www.bilibili.com/video/BV1E1bT6oEAL
